@@ -1,0 +1,116 @@
+---
+layout: default
+title: "Bio"
+permalink: /bio/
+body_class: bio
+description: "Zhiwen Luo: appointments, education, honors and awards, and academic service."
+---
+{%- assign cv = site.data.cv -%}
+{%- assign profile = site.data.profile -%}
+
+<header class="page-head">
+  <div class="wrap">
+    <h1 class="page-title">Bio</h1>
+  </div>
+</header>
+
+<div class="wrap bio">
+  {%- if cv.appointments and cv.appointments.size > 0 %}
+  <section class="rail" id="appointments" aria-labelledby="bio-appointments">
+    <h2 class="rail__label" id="bio-appointments">Appointments</h2>
+    <ul class="rail__body entries" role="list">
+      {%- for a in cv.appointments %}
+      <li class="entry">
+        <div class="entry__head">
+          <p class="entry__title">{{ a.title }}</p>
+          {%- if a.period and a.period != "" %}<p class="entry__when">{{ a.period }}</p>{% endif %}
+        </div>
+        <p class="entry__sub">{% if a.unit and a.unit != "" %}{{ a.unit }}<br>{% endif %}{{ a.institution }}{% if a.location and a.location != "" %}, {{ a.location }}{% endif %}</p>
+      </li>
+      {%- endfor %}
+    </ul>
+  </section>
+  {%- endif %}
+
+  {%- if cv.education and cv.education.size > 0 %}
+  <section class="rail" id="education" aria-labelledby="bio-education">
+    <h2 class="rail__label" id="bio-education">Education</h2>
+    <ul class="rail__body entries" role="list">
+      {%- for e in cv.education %}
+      <li class="entry">
+        <div class="entry__head">
+          <p class="entry__title">{{ e.degree }}{% if e.field and e.field != "" %} in {{ e.field }}{% endif %}</p>
+          {%- if e.year and e.year != "" %}<p class="entry__when">{{ e.year }}</p>{% endif %}
+        </div>
+        <p class="entry__sub">{{ e.institution }}{% if e.location and e.location != "" %}, {{ e.location }}{% endif %}</p>
+        {%- if e.thesis and e.thesis != "" %}
+        <p class="entry__detail">Thesis: <cite>{{ e.thesis }}</cite></p>
+        {%- endif %}
+        {%- if e.advisor and e.advisor != "" %}
+        <p class="entry__detail">Advisor: {% if e.advisor_url and e.advisor_url != "" %}<a href="{{ e.advisor_url }}">{{ e.advisor }}</a>{% else %}{{ e.advisor }}{% endif %}</p>
+        {%- endif %}
+      </li>
+      {%- endfor %}
+    </ul>
+  </section>
+  {%- endif %}
+
+  {%- if cv.awards and cv.awards.size > 0 %}
+  <section class="rail" id="awards" aria-labelledby="bio-awards">
+    <h2 class="rail__label" id="bio-awards">Honors and awards</h2>
+    <ul class="rail__body entries" role="list">
+      {%- for w in cv.awards %}
+      <li class="entry">
+        <div class="entry__head">
+          <p class="entry__title">{{ w.name }}</p>
+          {%- if w.period and w.period != "" %}<p class="entry__when">{{ w.period }}</p>{% endif %}
+        </div>
+        {%- if w.org and w.org != "" %}
+        <p class="entry__sub">{{ w.org }}</p>
+        {%- endif %}
+      </li>
+      {%- endfor %}
+    </ul>
+  </section>
+  {%- endif %}
+
+  {%- if cv.service %}
+  <section class="rail" id="service" aria-labelledby="bio-service">
+    <h2 class="rail__label" id="bio-service">Academic service</h2>
+    <div class="rail__body">
+      {%- if cv.service.reviewer_journals and cv.service.reviewer_journals.size > 0 %}
+      <h3 class="sub-label">Reviewer for journals</h3>
+      <ul class="tags" role="list">
+        {%- for j in cv.service.reviewer_journals %}<li class="tag">{{ j }}</li>{% endfor %}
+      </ul>
+      {%- endif %}
+      {%- if cv.service.reviewer_conferences and cv.service.reviewer_conferences.size > 0 %}
+      <h3 class="sub-label">Reviewer for conferences</h3>
+      <ul class="tags" role="list">
+        {%- for j in cv.service.reviewer_conferences %}<li class="tag">{{ j }}</li>{% endfor %}
+      </ul>
+      {%- endif %}
+      {%- if cv.service.other and cv.service.other.size > 0 %}
+      <h3 class="sub-label">Other service</h3>
+      <ul class="plain-list" role="list">
+        {%- for o in cv.service.other %}<li>{{ o }}</li>{% endfor %}
+      </ul>
+      {%- endif %}
+    </div>
+  </section>
+  {%- endif %}
+
+  {%- if cv.experience and cv.experience.size > 0 %}
+  <section class="rail rail--minor" id="experience" aria-labelledby="bio-experience">
+    <h2 class="rail__label" id="bio-experience">Industry experience</h2>
+    <ul class="rail__body oneliners" role="list">
+      {%- for x in cv.experience %}
+      <li class="oneliner">
+        <span class="oneliner__what"><strong>{{ x.role }}</strong>, {{ x.org }}</span>
+        {%- if x.period and x.period != "" %}<span class="oneliner__when">{{ x.period }}</span>{% endif %}
+      </li>
+      {%- endfor %}
+    </ul>
+  </section>
+  {%- endif %}
+</div>

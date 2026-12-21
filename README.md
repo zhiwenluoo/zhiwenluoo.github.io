@@ -1,72 +1,200 @@
+# zhiwenluoo.github.io
 
-<h1 align="center">
-AcadHomepage
-</h1>
+Personal academic website of Zhiwen Luo (罗智文), Assistant Professor, Department of Computer Science,
+Beijing Normal-Hong Kong Baptist University (BNBU). Live at <https://zhiwenluoo.github.io>.
 
-<div align="center">
+GitHub Pages builds the site automatically with Jekyll on every push to the default branch.
+There is no build step of your own: edit a file, commit, push, and the site updates within a minute or two.
 
-[![](https://img.shields.io/github/stars/RayeRen/acad-homepage.github.io)](https://github.com/RayeRen/acad-homepage.github.io)
-[![](https://img.shields.io/github/forks/RayeRen/acad-homepage.github.io)](https://github.com/RayeRen/acad-homepage.github.io)
-[![](https://img.shields.io/github/issues/RayeRen/acad-homepage.github.io)](https://github.com/RayeRen/acad-homepage.github.io)
-[![](https://img.shields.io/github/license/RayeRen/acad-homepage.github.io)](https://github.com/RayeRen/acad-homepage.github.io/blob/main/LICENSE)  | [中文文档](./docs/README-zh.md) 
-</div>
+## How the site is organised
 
-<p align="center">A Modern and Responsive Academic Personal Homepage</p>
+| Page | URL | Made from |
+|---|---|---|
+| Home | `/` | `_layouts/home.html` (the page file `_pages/about.md` only sets the layout) |
+| Publications | `/publications/` | `_pages/publications.html` |
+| Group (and how to join) | `/group/` | `_pages/group.html` |
+| Teaching | `/teaching/` | `_pages/teaching.html` |
+| Bio | `/bio/` | `_pages/bio.html` |
 
-<p align="center">
-    <br>
-    <img src="docs/screenshot.png" width="100%"/>
-    <br>
-</p>
+Almost all text lives in plain data files in `_data/`. You normally only edit these:
 
-Some examples:
-- [Demo Page](https://rayeren.github.io/acad-homepage.github.io/)
-- [Personal Homepage of the author](https://rayeren.github.io/)
+| File | What it holds |
+|---|---|
+| `_data/profile.yml` | name, title, affiliation, email, profile links, home-page bio, third-person bio, openings |
+| `_data/publications.yml` | all papers, newest first |
+| `_data/news.yml` | news items, newest first |
+| `_data/topics.yml` | the four research themes on the home page |
+| `_data/group.yml` | one-line group intro, "Join us" text (English and Chinese), members (hidden while empty) |
+| `_data/teaching.yml` | courses |
+| `_data/cv.yml` | appointments, education, awards, service and industry roles shown on the Bio page |
+| `_data/image_sizes.yml` | pixel size of each image, so pages do not jump while images load |
+| `_data/navigation.yml` | the top menu |
 
-## Key Features
-- **Automatically update google scholar citations**: using the google scholar crawler and github action, this REPO can update the author citations and publication citations automatically.
-- **Support Google analytics**: you can trace the traffics of your homepage by easy configuration.
-- **Responsive**: this homepage automatically adjust for different screen sizes and viewports.
-- **Beautiful and Simple Design**: this homepage is beautiful and simple, which is very suitable for academic personal homepage.
-- **SEO**: search Engine Optimization (SEO) helps search engines find the information you publish on your homepage easily, then rank it against similar websites.
+Fields ending in `_md` accept Markdown (`**bold**`, `[link](https://…)`, lists). Other fields are plain text.
+The look is in `assets/css/site.css`; small interactive features are in `assets/js/site.js`.
+Paper figures are in `images/papers/`.
 
-## Quick Start
+## Common updates
 
-1. Fork this REPO and rename to `USERNAME.github.io`, where `USERNAME` is your github USERNAME.
-1. Configure the google scholar citation crawler:
-    1. Find your google scholar ID in the url of your google scholar page (e.g., https://scholar.google.com/citations?user=SCHOLAR_ID), where `SCHOLAR_ID` is your google scholar ID.
-    1. Set GOOGLE_SCHOLAR_ID variable to your google scholar ID in `Settings -> Secrets -> Actions -> New repository secret` of the REPO website with `name=GOOGLE_SCHOLAR_ID` and `value=SCHOLAR_ID`.
-    1. Click the `Action` of the REPO website and enable the workflows by clicking *"I understand my workflows, go ahead and enable them"*. This github action will generate google scholar citation stats data `gs_data.json` in `google-scholar-stats` branch of your REPO. When you update your main branch, this action will be triggered. This action will also be trigger 08:00 UTC everyday.
-1. Generate favicon using [favicon-generator](https://redketchup.io/favicon-generator) and download all generated files to `REPO/images`.
-1. Modify the configuration of your homepage `_config.yml`:
-    1. `title`: the title of your homepage
-    1. `description`: the description of your homepage
-    1. `repository`: USER_NAME/REPO_NAME  
-    1. `google_analytics_id` (optional): google analytics ID
-    1. SEO Related keys (optional): get these keys from search engine consoles (e.g. Google, Bing and Baidu) and paste here.
-    1. `author`: the author information of this homepage, including some other websites, emails, city and univeristy.
-    1. More configuration details are described in the comments.
-1. Add your homepage content in `_pages/about.md`.
-    1. You can use html+markdown syntax just same as jekyll.
-    1. You can use a `<span>` tag with class `show_paper_citations` and attribute `data` to display the citations of your paper. Set the data to the google scholar paper ID. For
-        ```html
-        <span class='show_paper_citations' data='DhtAFkwAAAAJ:ALROH1vI_8AC'></span>
-        ``` 
-        > Q: How to get the google scholar paper ID?   
-        > A: Enter your google scholar homepage and click the paper name. Then you can see the paper ID from `citation_for_view=XXXX`, where `XXXX` is the required paper ID.
-1. Your page will be published at `https://USERNAME.github.io`.
+### Add a paper
 
-## Debug Locally
+Add an entry at the top of `_data/publications.yml`:
 
-1. Clone your REPO to local using `git clone`.
-1. Install Jekyll building environment, including `Ruby`, `RubyGems`, `GCC` and `Make` following [the installation guide](https://jekyllrb.com/docs/installation/#requirements).
-1. Run `bash run_server.sh` to start Jekyll livereload server.
-1. Open http://127.0.0.1:4000 in your browser.
-1. If you change the source code of the website, the livereload server will automatically refresh.
-1. When you finish the modification of your homepage, `commit` your changings and `push` to your remote REPO using `git` command.
+```yaml
+- id: iclr27-example                  # any unique short name
+  title: "Paper Title"
+  authors: ["Zhiwen Luo", "A. Author†", "B. Author"]   # † = equal contribution
+  year: 2027
+  venue_short: "ICLR 2027"            # the badge
+  venue: "International Conference on Learning Representations (ICLR)"
+  type: conference                    # conference or journal
+  note: "Acceptance rate: 30%"        # optional
+  award: ""                           # optional, e.g. "Best Paper Award"
+  featured: false
+  links: { paper: "https://doi.org/…", code: "https://github.com/…", arxiv: "", project: "" }
+```
 
-# Acknowledges
+Empty links are not shown. Your own name is bolded automatically when it contains "Zhiwen Luo".
 
-- AcadHomepage incorporates Font Awesome, which is distributed under the terms of the SIL OFL 1.1 and MIT License.
-- AcadHomepage is influenced by the github repo [mmistakes/minimal-mistakes](https://github.com/mmistakes/minimal-mistakes), which is distributed under the MIT License.
-- AcadHomepage is influenced by the github repo [academicpages/academicpages.github.io](https://github.com/academicpages/academicpages.github.io), which is distributed under the MIT License.
+To show the paper on the home page, set `featured: true` and add:
+
+```yaml
+  image: "/images/papers/iclr27.webp"
+  image_alt: "One sentence describing the model diagram."
+  summary: "One short line (about 10 words)."
+```
+
+Put the figure in `images/papers/` (WebP, about 1400 px wide). Optionally also save an 800 px wide copy
+as `iclr27-800.webp`: phones will use it. The Publications page itself shows no figures. Add the full-size image's pixel size to
+`_data/image_sizes.yml`:
+
+```yaml
+"/images/papers/iclr27.webp": {w: 1400, h: 600}
+```
+
+The newest featured paper is shown large; the rest appear as a two-column grid.
+
+### Add a news item
+
+Add at the top of `_data/news.yml`:
+
+```yaml
+- { date: "2027-01", kind: paper, text_md: "One paper accepted at **ICLR 2027**." }
+```
+
+Keep each item to one short line.
+
+Items from the last 90 days get a small "New" label automatically. Add `pinned: true` to one item to keep
+it above the news list.
+
+### Open or close recruiting
+
+In `_data/profile.yml` under `openings`:
+
+```yaml
+openings:
+  status: open           # open or closed
+  updated: ""            # optional, e.g. "2027-03" shows "Updated Mar 2027"
+  pill: "Recruiting PhD students & RAs for 2028"                        # short label in the home page header
+  headline: "I am recruiting PhD students and research assistants (RAs) for 2028."
+  text_md: |
+    Email me your CV and transcripts.
+```
+
+Also update the two sentences under `join` in `_data/group.yml` (English and Chinese).
+
+The Group page also shows the BNBU PhD programme facts (requirements, study length, links) from
+`phd_programme` in `_data/group.yml`. These come from the Graduate School website and can change each
+admission cycle, so check the programme page linked there once a year.
+
+With `status: closed` the home page and the Group page say "Not recruiting at the moment" instead.
+You can change that wording with `closed_headline:` and `closed_text_md:`.
+The text on the Group page (`join.text_md`) and its Chinese version (`join_zh_md`) are in `_data/group.yml`.
+
+### Add a student
+
+In `_data/group.yml` under `members` → `current` (replace `current: []` with a list). The Members section appears on the Group page as soon as the list has someone in it:
+
+```yaml
+    - { name: "Student Name", degree: "PhD student", institution: "BNBU", period: "2027–present", role: "", photo: "" }
+```
+
+`photo` is optional (for example `"/images/people/name.jpg"`, a square image); without it the initials are shown.
+When a student graduates, move the entry to `alumni` and add `now: "Company or university"`.
+
+### Add a course
+
+In `_data/teaching.yml` under `current`:
+
+```yaml
+  - { code: "DS4023", title: "Machine Learning", term: "Spring 2027", institution: "BNBU", url: "" }
+```
+
+Courses are grouped by term, newest term first. `url` is optional (a course page or syllabus).
+
+### Visitor map (optional)
+
+The home page footer can show a small world map of visitor locations from MapMyVisitors.
+
+1. Go to <https://mapmyvisitors.com>, choose "Create Widget", enter `https://zhiwenluoo.github.io`,
+   and pick the flat **Map** style.
+2. From the embed code, copy the value after `d=` into `_config.yml`:
+
+   ```yaml
+   visitor_map:
+     provider: mapmyvisitors
+     id: "the-d-value"
+     color: "ffffff"
+     image_url: ""
+     link: ""            # optional: your public stats page
+   ```
+3. Push, then check from a mainland network (without a VPN) that the map appears after a few seconds.
+   If it never loads, set `id: ""` again to turn it off. The page works the same either way.
+
+## Google Scholar statistics
+
+The home page and the Publications page show citations, h-index and i10-index from Google Scholar.
+The numbers come from `_data/scholar.json`, so visitors never contact Google (this matters in mainland China).
+
+- `.github/workflows/google_scholar_crawler.yaml` runs every Monday. It calls `google_scholar_crawler/main.py`,
+  which asks Google Scholar only for the profile summary and commits `_data/scholar.json` when a number changed.
+- To run it now: GitHub repository, **Actions** tab, **Google Scholar stats**, **Run workflow**.
+  The file was filled in by hand on 2026-12-20 (135 citations, h-index 7, i10-index 6); later runs keep it current.
+  You can also edit the numbers in `_data/scholar.json` by hand at any time.
+- If Google Scholar blocks the run, the workflow keeps the old numbers and finishes with a warning, not an error.
+- The Scholar ID (`dD_Yxd4AAAAJ`) is set in the workflow file. A repository secret named `GOOGLE_SCHOLAR_ID`
+  overrides it.
+- If Actions cannot push (for example in a repository created with read-only workflow permissions), go to
+  Settings, Actions, General, Workflow permissions, and choose "Read and write permissions".
+
+## Preview on your own computer
+
+You need Ruby and Bundler (<https://jekyllrb.com/docs/installation/>). Then, in this folder:
+
+```bash
+bundle install
+bundle exec jekyll serve
+```
+
+and open <http://127.0.0.1:4000>. Changes to `_config.yml` need a restart of `jekyll serve`.
+If `bundle install` fails on the `hawkins` gem, remove that line from `Gemfile`; it is not needed.
+
+## Old files you can delete
+
+The site was rebuilt in December 2026. These files belong to the previous theme and are no longer used
+(they are excluded from the build, so leaving them does no harm):
+
+- `_includes/analytics.html`, `author-profile.html`, `fetch_google_scholar_stats.html`, `head.html`,
+  `head/custom.html`, `masthead.html`, `scripts.html`, `seo.html`, `sidebar.html`
+- `_sass/` (the whole folder), `assets/css/main.scss`, `assets/css/collapse.css`
+- `assets/css/academicons.css`, `assets/css/academicons.min.css`, `assets/fonts/` (the whole folder)
+- `assets/js/_main.js`, `assets/js/collapse.js`, `assets/js/main.min.js`, `assets/js/plugins/`, `assets/js/vendor/`
+- `_pages/includes/` (the old page sections; their content is now in `_data/`)
+- `docs/` (screenshots and docs of the old AcadHomepage theme)
+- `images/avatar.png` (replaced by `images/avatar.webp` and `images/avatar.jpg`), `images/500x300.png`
+- `run_server.sh`
+
+## Credits
+
+Built with [Jekyll](https://jekyllrb.com) on [GitHub Pages](https://pages.github.com). No external fonts,
+scripts or trackers are loaded, so the site works the same from mainland China.

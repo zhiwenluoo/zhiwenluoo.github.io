@@ -1,0 +1,29 @@
+{%- comment -%}
+  Optional visitor map (MapMyVisitors image mode by default), Home footer only.
+  Config in _config.yml -> visitor_map: { provider, id, color, image_url, link }.
+  Nothing is rendered (and no request is made) unless image_url or id is set.
+  With JS: the box is reserved from the start; site.js loads the image after window load + idle,
+  and removes the whole block if the image fails or takes longer than 8 s.
+  No provider scripts are ever loaded.
+{%- endcomment -%}
+{%- assign _vm = site.visitor_map -%}
+{%- assign _vm_url = "" -%}
+{%- if _vm.image_url and _vm.image_url != "" -%}
+  {%- assign _vm_url = _vm.image_url -%}
+{%- elsif _vm.id and _vm.id != "" and _vm.provider == "mapmyvisitors" -%}
+  {%- capture _vm_url %}https://mapmyvisitors.com/map.png?d={{ _vm.id | url_encode }}&cl={{ _vm.color | default: "ffffff" | url_encode }}{% endcapture -%}
+{%- endif -%}
+{%- if _vm_url != "" -%}
+{%- if _vm.provider == "clustrmaps" -%}{%- assign _vm_name = "ClustrMaps" -%}{%- assign _vm_home = "https://clustrmaps.com/" -%}
+{%- else -%}{%- assign _vm_name = "MapMyVisitors" -%}{%- assign _vm_home = "https://mapmyvisitors.com/" -%}{%- endif %}
+<figure class="visitor-map is-loading" data-src="{{ _vm_url | escape }}"{% if _vm.link and _vm.link != "" %} data-link="{{ _vm.link | escape }}"{% endif %}>
+  <div class="visitor-map__embed"></div>
+  <figcaption class="visitor-map__cap">Visitors (approximate locations). Map by <a href="{{ _vm_home }}">{{ _vm_name }}</a>: aggregated locations, no cookies set by this site.</figcaption>
+</figure>
+<noscript>
+  <p class="visitor-map visitor-map--static">
+    {% if _vm.link and _vm.link != "" %}<a href="{{ _vm.link | escape }}">{% endif %}<img src="{{ _vm_url | escape }}" width="256" height="128" loading="lazy" alt="World map of approximate visitor locations">{% if _vm.link and _vm.link != "" %}</a>{% endif %}
+    <span class="visitor-map__cap">Visitors (approximate locations). Map by {{ _vm_name }}: aggregated locations, no cookies set by this site.</span>
+  </p>
+</noscript>
+{%- endif -%}

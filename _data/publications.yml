@@ -1,0 +1,302 @@
+# Publications, newest first.
+# "†" after an author name = equal contribution / co-first authorship.
+# type: conference | journal.
+# featured: true = shown on the home page (only papers with a figure).
+# links: fill only URLs that are known; empty values are never rendered.
+
+- id: kbs26-heat-diffusion
+  title: "Heat Diffusion Driven Directional Prototype Learning for Graph Clustering"
+  authors: ["W. Zhang", "Zhiwen Luo", "N. Bouguila", "W. Fan"]
+  year: 2026
+  venue_short: "KBS"
+  venue: "Knowledge-Based Systems"
+  type: journal
+  note: ""
+  award: ""
+  featured: false
+  links: { paper: "", code: "", arxiv: "", project: "" }
+
+- id: neurips26-m3hntm
+  title: "M3-HNTM: Hyperspherical Multimodal Topic Modeling with Symbolic and Contextual Evidence"
+  authors: ["Zhiwen Luo", "D. Guo", "M. Amayri", "N. Bouguila", "Z. Li", "W. Zhang", "W. Fan"]
+  year: 2026
+  venue_short: "NeurIPS 2026"
+  venue: "Conference on Neural Information Processing Systems (NeurIPS)"
+  type: conference
+  note: "Acceptance rate: 25.7%"
+  award: ""
+  featured: true
+  image: "/images/papers/neurips26.webp"
+  image_alt: "M3-HNTM model diagram: speech, text and image inputs feed symbolic count evidence and CLIP-based contextual evidence into an encoder with a hyperspherical latent space, followed by text and speech decoders with von Mises-Fisher mixture topics."
+  summary: "Combines symbolic count evidence with contextual CLIP embeddings of speech, text and images, encodes each document on a hypersphere, and represents topics as von Mises-Fisher mixtures."
+  links: { paper: "https://neurips.cc/virtual/2026/poster/154607", code: "", arxiv: "", project: "" }
+
+- id: acmmm26-gsmoe
+  title: "Guided Sparse Mixture-of-Experts for Multi-View Clustering in Hyperspherical Prototype Space"
+  authors: ["Zhiwen Luo", "M. Amayri", "N. Bouguila", "X. Han", "W. Zhang", "W. Fan"]
+  year: 2026
+  venue_short: "ACM MM 2026"
+  venue: "34th ACM International Conference on Multimedia (ACM MM)"
+  type: conference
+  note: ""
+  award: ""
+  featured: true
+  image: "/images/papers/acmmm26-gsmoe.webp"
+  image_alt: "Guided sparse mixture-of-experts diagram: image and text views pass through a gated expert network with top-k fusion into a shared hyperspherical prototype space for clustering, with prototype guidance and an LLM-assisted controller feeding back to the gate."
+  summary: "Routes each view through a sparse mixture of experts and clusters the fused features against prototypes on a shared hypersphere, with an LLM-assisted controller guiding the gating network."
+  links: { paper: "https://doi.org/10.1145/3767308.3836454", code: "", arxiv: "", project: "" }
+
+- id: acmmm26-mixcurv
+  title: "MixCurv: Geometry-Aware Multimodal Clustering with Mixed-Curvature Experts"
+  authors: ["Z. Li†", "Zhiwen Luo†", "X. Han", "Y. Lee", "N. Bouguila", "W. Su", "W. Fan"]
+  year: 2026
+  venue_short: "ACM MM 2026"
+  venue: "34th ACM International Conference on Multimedia (ACM MM)"
+  type: conference
+  note: ""
+  award: ""
+  featured: true
+  image: "/images/papers/acmmm26-mixcurv.webp"
+  image_alt: "MixCurv diagram: image and text inputs pass through modality projectors into mixed-curvature experts; embedding-aware gating with an LCC prior, intra-view fusion and a modality router produce a unified representation that Riemannian spectral clustering groups into final clusters. Bottom panels show per-expert tangent contrastive learning and multimodal curvature alignment with JSD."
+  summary: "Encodes each modality with mixed-curvature experts, fuses them through embedding-aware gating and a modality router, and clusters the result with Riemannian spectral clustering."
+  links: { paper: "https://doi.org/10.1145/3767308.3835948", code: "", arxiv: "", project: "" }
+
+- id: emnlp26-lexical-completion
+  title: "Lexical Completion from Visual Evidence for Multimodal Topic Modeling"
+  authors: ["D. Guo†", "Zhiwen Luo†", "N. Bouguila", "W. Fan"]
+  year: 2026
+  venue_short: "EMNLP 2026"
+  venue: "Conference on Empirical Methods in Natural Language Processing (EMNLP)"
+  type: conference
+  note: "Acceptance rate: 15.4%"
+  award: ""
+  featured: true
+  image: "/images/papers/emnlp26.webp"
+  image_alt: "Lexical completion diagram: image, text and bag-of-words inputs, a text-image graph with GCN layers that builds a completion bag of words, and hyperspherical topic learning with von Mises-Fisher topics in word embedding space."
+  summary: "Uses text-image graph neighbors to complete each document's bag of words, which serves as an extra reconstruction target for a hyperspherical multimodal topic model."
+  links: { paper: "https://doi.org/10.18653/2026.emnlp-main.1883", code: "", arxiv: "", project: "" }
+
+- id: tnnls26-hyperbolic-mvc
+  title: "Contrastive Representation Learning With Hyperbolic Embedding for Fused Multiview Hierarchical Clustering"
+  authors: ["Z. Li†", "Zhiwen Luo†", "X. Han", "N. Bouguila", "W. Su", "W. Fan"]
+  year: 2026
+  venue_short: "IEEE TNNLS"
+  venue: "IEEE Transactions on Neural Networks and Learning Systems"
+  type: journal
+  note: ""
+  award: ""
+  featured: true
+  image: "/images/papers/tnnls26.webp"
+  image_alt: "Hyperbolic multi-view clustering diagram: multi-view data pass through hyperbolic encoders and decoders, a contrastive learning module aligns the hyperbolic embeddings, and a beta-concatenation feeds a hierarchical decoder that produces a clustering tree."
+  summary: "Learns hyperbolic embeddings of each view with contrastive learning and fuses them to build a hierarchical clustering tree across views."
+  links: { paper: "https://doi.org/10.1109/tnnls.2026.3743269", code: "", arxiv: "", project: "" }
+
+- id: ijcnn26-spikediffusion
+  title: "SpikeDiffusion: A Fully Spiking Structure-Guided Diffusion Framework for Energy-Efficient Image Generation"
+  authors: ["X. Han", "Zhiwen Luo", "W. Zhang", "N. Bouguila", "W. Su", "W. Fan"]
+  year: 2026
+  venue_short: "IJCNN 2026"
+  venue: "International Joint Conference on Neural Networks (IJCNN), IEEE World Congress on Computational Intelligence"
+  type: conference
+  note: ""
+  award: ""
+  featured: false
+  links: { paper: "https://doi.org/10.1109/ijcnn69854.2026.11729667", code: "", arxiv: "", project: "" }
+
+- id: icme26-hyperspherical-imvc
+  title: "Hyperspherical Incomplete Multi-View Clustering with Spherical Sliced-Wasserstein Coherence"
+  authors: ["Zhiwen Luo", "W. Fan", "M. Amayri", "N. Bouguila"]
+  year: 2026
+  venue_short: "ICME 2026"
+  venue: "IEEE International Conference on Multimedia and Expo (ICME)"
+  type: conference
+  note: "Acceptance rate: 28%"
+  award: ""
+  featured: false
+  links: { paper: "https://doi.org/10.1109/icme66108.2026.11791947", code: "", arxiv: "", project: "" }
+
+- id: icme26-fedvade
+  title: "FedVaDE: Federated Variational Deep Embedding for Privacy-Preserving Generative Clustering"
+  authors: ["S. Cai†", "Zhiwen Luo†", "N. Bouguila", "T. Meng", "W. Fan"]
+  year: 2026
+  venue_short: "ICME 2026"
+  venue: "IEEE International Conference on Multimedia and Expo (ICME)"
+  type: conference
+  note: "Acceptance rate: 28%"
+  award: ""
+  featured: false
+  links: { paper: "https://doi.org/10.1109/icme66108.2026.11790785", code: "", arxiv: "", project: "" }
+
+- id: ijcai26-hyperxrec
+  title: "HyperXRec: Unifying Preference Clusters and LLM Experts for Robust Explainable Recommendations"
+  authors: ["X. Han†", "Zhiwen Luo†", "Z. Li", "N. Bouguila", "W. Su", "W. Fan"]
+  year: 2026
+  venue_short: "IJCAI 2026"
+  venue: "35th International Joint Conference on Artificial Intelligence (IJCAI)"
+  type: conference
+  note: ""
+  award: ""
+  featured: true
+  image: "/images/papers/ijcai26.webp"
+  image_alt: "HyperXRec diagram: user-item pairs are encoded and clustered on a hypersphere for rating prediction, and cluster-aware routers activate a mixture of experts that, with a prompt, generates recommendation explanations."
+  summary: "Clusters user preferences on a hypersphere for rating prediction and routes each cluster to LLM experts that write natural-language explanations."
+  links: { paper: "https://doi.org/10.24963/ijcai.2026/295", code: "", arxiv: "", project: "" }
+
+- id: sigir26-msw-ntm
+  title: "MSW-NTM: A Spherical Wasserstein Autoencoder for Multimodal Neural Topic Modeling with LLM-Guided Topic Refinement"
+  authors: ["D. Guo†", "Zhiwen Luo†", "N. Bouguila", "W. Fan"]
+  year: 2026
+  venue_short: "SIGIR 2026"
+  venue: "49th International ACM SIGIR Conference on Research and Development in Information Retrieval (SIGIR)"
+  type: conference
+  note: "Acceptance rate: 27%"
+  award: ""
+  featured: false
+  links: { paper: "https://doi.org/10.1145/3805712.3809878", code: "", arxiv: "", project: "" }
+
+- id: icassp26-st-hntm
+  title: "ST-HNTM: Joint Speech-Text Neural Topic Modeling on the Hypersphere"
+  authors: ["D. Guo†", "Zhiwen Luo†", "N. Bouguila", "W. Fan"]
+  year: 2026
+  venue_short: "ICASSP 2026"
+  venue: "IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)"
+  type: conference
+  note: ""
+  award: ""
+  featured: false
+  links: { paper: "https://doi.org/10.1109/icassp55912.2026.11461221", code: "", arxiv: "", project: "" }
+
+- id: www26-vmf-ntm
+  title: "Multimodal Topic Discovery in Web Media via von Mises–Fisher Mixture Neural Topic Models"
+  authors: ["D. Guo†", "Zhiwen Luo†", "N. Bouguila", "W. Fan"]
+  year: 2026
+  venue_short: "WWW 2026"
+  venue: "The ACM Web Conference (WWW)"
+  type: conference
+  note: "Acceptance rate: 23%"
+  award: ""
+  featured: false
+  links: { paper: "https://doi.org/10.1145/3774904.3792956", code: "", arxiv: "", project: "" }
+
+- id: tkdd26-axial-vae
+  title: "Hyperspherical Representation Learning of Axial Data via Axial VAEs with Watson Distribution"
+  authors: ["Zhiwen Luo", "W. Fan", "M. Amayri", "N. Bouguila"]
+  year: 2026
+  venue_short: "ACM TKDD"
+  venue: "ACM Transactions on Knowledge Discovery from Data"
+  type: journal
+  note: ""
+  award: ""
+  featured: false
+  links: { paper: "https://doi.org/10.1145/3805030", code: "", arxiv: "", project: "" }
+
+- id: neucom26-hyperspherical-vae
+  title: "Adaptive Deep Clustering via Disentangled Hyperspherical VAEs With Contrastive Geometry Optimization"
+  authors: ["Zhiwen Luo", "W. Fan", "M. Amayri", "N. Bouguila"]
+  year: 2026
+  venue_short: "Neurocomputing"
+  venue: "Neurocomputing"
+  type: journal
+  note: ""
+  award: ""
+  featured: false
+  links: { paper: "https://doi.org/10.1016/j.neucom.2026.132625", code: "", arxiv: "", project: "" }
+
+- id: nn26-hyperspherical-ntm
+  title: "Neural Topic Modeling on Hyperspheres: Spherical Representation Learning with von Mises-Fisher Mixtures"
+  authors: ["D. Guo†", "Zhiwen Luo†", "N. Bouguila", "W. Fan"]
+  year: 2026
+  venue_short: "Neural Networks"
+  venue: "Neural Networks"
+  type: journal
+  note: ""
+  award: ""
+  featured: false
+  links: { paper: "https://doi.org/10.1016/j.neunet.2026.108792", code: "", arxiv: "", project: "" }
+
+- id: jdsa26-flexible-priors
+  title: "Flexible Priors for Cross-Collection Topic Modeling: An Approach with Generalized Dirichlet and Beta-Liouville Distributions"
+  authors: ["Zhiwen Luo", "W. Fan", "M. Amayri", "N. Bouguila"]
+  year: 2026
+  venue_short: "JDSA"
+  venue: "International Journal of Data Science and Analytics"
+  type: journal
+  note: ""
+  award: ""
+  featured: false
+  links: { paper: "https://doi.org/10.1007/s41060-026-01056-2", code: "", arxiv: "", project: "" }
+
+- id: bibm25-biovmnvtm
+  title: "BiovMNVTM: A Geometry-Aware Neural Topic Model for Biomedical Text Analysis via von Mises–Fisher Mixtures"
+  authors: ["D. Guo†", "Zhiwen Luo†", "N. Bouguila", "W. Fan"]
+  year: 2025
+  venue_short: "BIBM 2025"
+  venue: "IEEE International Conference on Bioinformatics and Biomedicine (BIBM)"
+  type: conference
+  note: "Acceptance rate: 19.8%"
+  award: ""
+  featured: false
+  links: { paper: "https://doi.org/10.1109/bibm66473.2025.11356888", code: "", arxiv: "", project: "" }
+
+- id: kdd25-dynamic-clustering
+  title: "Dynamic Deep Clustering of High-Dimensional Directional Data via Hyperspherical Embeddings with Bayesian Nonparametric Mixtures"
+  authors: ["Zhiwen Luo", "W. Fan", "M. Amayri", "N. Bouguila"]
+  year: 2025
+  venue_short: "KDD 2025"
+  venue: "31st ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD)"
+  type: conference
+  note: "Acceptance rate: ~19%"
+  award: "GDCA Outstanding Paper Award"
+  featured: true
+  image: "/images/papers/kdd25.webp"
+  image_alt: "Dynamic deep clustering diagram: an encoder and hyper module map data to latent hyperspherical embeddings, a decoder reconstructs the data, and a von Mises-Fisher mixture first determines the number of clusters (plastic stage) and then refines them (stable stage)."
+  summary: "Learns hyperspherical embeddings with an autoencoder and clusters them with a Bayesian nonparametric von Mises-Fisher mixture that infers the number of clusters."
+  links: { paper: "https://doi.org/10.1145/3690624.3709230", code: "", arxiv: "", project: "" }
+
+- id: nn25-vmf-mvc
+  title: "Disentangled representation learning for multi-view clustering via von Mises-Fisher hyperspherical embedding"
+  authors: ["Z. Li†", "Zhiwen Luo†", "N. Bouguila", "W. Su", "W. Fan"]
+  year: 2025
+  venue_short: "Neural Networks"
+  venue: "Neural Networks"
+  type: journal
+  note: ""
+  award: ""
+  featured: false
+  links: { paper: "https://doi.org/10.1016/j.neunet.2025.107802", code: "", arxiv: "", project: "" }
+
+- id: eswa24-cc-lgda
+  title: "Parallel Inference for Cross-Collection Latent Generalized Dirichlet Allocation Model and Applications"
+  authors: ["Zhiwen Luo", "M. Amayri", "W. Fan", "K. E. Ihou", "N. Bouguila"]
+  year: 2024
+  venue_short: "ESWA"
+  venue: "Expert Systems with Applications"
+  type: journal
+  note: ""
+  award: ""
+  featured: false
+  links: { paper: "https://doi.org/10.1016/j.eswa.2023.121720", code: "", arxiv: "", project: "" }
+
+- id: ieaaie23-sslbla
+  title: "A Selective Supervised Latent Beta-Liouville Allocation for Document Classification"
+  authors: ["Zhiwen Luo", "M. Amayri", "W. Fan", "N. Bouguila"]
+  year: 2023
+  venue_short: "IEA/AIE 2023"
+  venue: "36th International Conference on Industrial, Engineering & Other Applications of Applied Intelligent Systems (IEA/AIE), Shanghai, China"
+  type: conference
+  note: ""
+  award: ""
+  featured: false
+  links: { paper: "https://doi.org/10.1007/978-3-031-36819-6_4", code: "", arxiv: "", project: "" }
+
+- id: apin23-cc-lbla
+  title: "Cross-collection latent Beta-Liouville allocation model training with privacy protection and applications"
+  authors: ["Zhiwen Luo", "M. Amayri", "W. Fan", "N. Bouguila"]
+  year: 2023
+  venue_short: "Applied Intelligence"
+  venue: "Applied Intelligence"
+  type: journal
+  note: ""
+  award: ""
+  featured: false
+  links: { paper: "https://doi.org/10.1007/s10489-022-04378-3", code: "", arxiv: "", project: "" }

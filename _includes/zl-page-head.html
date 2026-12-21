@@ -1,0 +1,12 @@
+{%- comment -%} Page heading block. Params: title, lead (plain text), lead_html (raw HTML, optional) {%- endcomment -%}
+<header class="page-head">
+  <div class="wrap">
+    <h1 class="page-title">{{ include.title }}</h1>
+    {%- if include.lead and include.lead != "" %}
+    <p class="page-lead">{{ include.lead }}</p>
+    {%- endif %}
+    {%- if include.lead_html and include.lead_html != "" %}
+    <div class="page-lead">{{ include.lead_html }}</div>
+    {%- endif %}
+  </div>
+</header>

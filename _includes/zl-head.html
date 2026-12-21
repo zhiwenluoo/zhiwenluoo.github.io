@@ -1,0 +1,44 @@
+{%- assign profile = site.data.profile -%}
+{%- if page.title and page.title != "" -%}
+  {%- capture page_title %}{{ page.title }} | {{ profile.name | default: site.title }}{% endcapture -%}
+{%- elsif page.layout == "home" and profile.title -%}
+  {%- capture page_title %}{{ site.title }} · {{ profile.title }}{% if profile.university_short %}, {{ profile.university_short }}{% endif %}{% endcapture -%}
+{%- else -%}
+  {%- assign page_title = site.title -%}
+{%- endif -%}
+{%- assign page_desc = page.description | default: profile.short_bio | default: site.description | strip_html | strip_newlines | strip -%}
+{%- assign og_image = page.image | default: "/images/og.jpg" -%}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page_title | strip | escape }}</title>
+<meta name="description" content="{{ page_desc | escape }}">
+<meta name="author" content="{{ profile.name | default: 'Zhiwen Luo' | escape }}">
+<link rel="canonical" href="{{ page.url | replace: 'index.html', '' | absolute_url }}">
+<meta property="og:type" content="{% if page.layout == 'home' %}profile{% else %}website{% endif %}">
+<meta property="og:site_name" content="{{ site.title | escape }}">
+<meta property="og:title" content="{{ page_title | strip | escape }}">
+<meta property="og:description" content="{{ page_desc | escape }}">
+<meta property="og:url" content="{{ page.url | replace: 'index.html', '' | absolute_url }}">
+<meta property="og:image" content="{{ og_image | absolute_url }}">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+{%- if site.google_site_verification %}
+<meta name="google-site-verification" content="{{ site.google_site_verification }}">
+{%- endif -%}
+{%- if site.bing_site_verification %}
+<meta name="msvalidate.01" content="{{ site.bing_site_verification }}">
+{%- endif -%}
+{%- if site.baidu_site_verification %}
+<meta name="baidu-site-verification" content="{{ site.baidu_site_verification }}">
+{%- endif %}
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121a24" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="{{ '/images/favicon.ico' | relative_url }}" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ '/images/favicon-32x32.png' | relative_url }}">
+<link rel="icon" type="image/png" sizes="16x16" href="{{ '/images/favicon-16x16.png' | relative_url }}">
+<link rel="apple-touch-icon" href="{{ '/images/apple-touch-icon.png' | relative_url }}">
+<link rel="manifest" href="{{ '/images/site.webmanifest' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+<script>document.documentElement.classList.add('js');</script>
+<script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>

@@ -1,0 +1,86 @@
+---
+layout: default
+title: "Teaching"
+permalink: /teaching/
+body_class: teaching
+description: "Courses taught by Zhiwen Luo at Beijing Normal-Hong Kong Baptist University (BNBU) and earlier teaching."
+---
+{%- assign teaching = site.data.teaching -%}
+{%- assign profile = site.data.profile -%}
+
+<header class="page-head">
+  <div class="wrap">
+    <h1 class="page-title">Teaching</h1>
+    <p class="page-lead">{{ teaching.intro | default: "Courses I teach at BNBU." }}</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="rail" aria-labelledby="t-current">
+    <h2 class="rail__label" id="t-current">Courses</h2>
+    <div class="rail__body">
+      {%- if teaching.current and teaching.current.size > 0 %}
+      {%- assign terms = teaching.current | group_by: "term" -%}
+      {%- comment -%} Order terms newest first: build "YYYY-S|Term name" keys (S: winter 0, spring 1, summer 2, fall 3) and sort them. {%- endcomment -%}
+      {%- assign term_keys = "" -%}
+      {%- for g in terms -%}
+        {%- assign tparts = g.name | split: " " -%}
+        {%- assign tseason = tparts.first | downcase -%}
+        {%- assign tyear = tparts.last -%}
+        {%- case tseason -%}
+          {%- when "spring" -%}{%- assign tnum = 1 -%}
+          {%- when "summer" -%}{%- assign tnum = 2 -%}
+          {%- when "fall", "autumn" -%}{%- assign tnum = 3 -%}
+          {%- else -%}{%- assign tnum = 0 -%}
+        {%- endcase -%}
+        {%- capture term_keys %}{{ term_keys }}{{ tyear }}-{{ tnum }}|{{ g.name }};;{% endcapture -%}
+      {%- endfor -%}
+      {%- assign term_keys = term_keys | split: ";;" | sort | reverse %}
+      {%- for tk in term_keys %}
+      {%- assign tname = tk | split: "|" | last -%}
+      {%- for g in terms %}{% if g.name == tname %}{% assign term = g %}{% endif %}{% endfor %}
+      <div class="term">
+        <h3 class="term__name">{{ term.name }}</h3>
+        <ul class="courses" role="list">
+          {%- for c in term.items %}
+          <li class="course">
+            {%- if c.code and c.code != "" %}<span class="course__code">{{ c.code }}</span>{% endif %}
+            <span class="course__title">{% if c.url and c.url != "" %}<a href="{{ c.url }}">{{ c.title }}</a>{% else %}{{ c.title }}{% endif %}</span>
+            {%- capture cmeta %}{% if c.institution and c.institution != profile.university_short and c.institution != profile.university %}{{ c.institution }}{% endif %}{% if c.level and c.level != "" %}{% if c.institution and c.institution != profile.university_short and c.institution != profile.university %}, {% endif %}{{ c.level }}{% endif %}{% endcapture %}
+            {%- assign cmeta = cmeta | strip %}
+            {%- if cmeta != "" %}
+            <span class="course__meta">{{ cmeta }}</span>
+            {%- endif %}
+            {%- if c.description and c.description != "" %}
+            <span class="course__desc">{{ c.description }}</span>
+            {%- endif %}
+          </li>
+          {%- endfor %}
+        </ul>
+      </div>
+      {%- endfor %}
+      {%- else %}
+      <p class="empty">No courses listed yet.</p>
+      {%- endif %}
+    </div>
+  </section>
+
+  {%- if teaching.earlier and teaching.earlier.size > 0 %}
+  <section class="rail rail--minor" aria-labelledby="t-earlier">
+    <h2 class="rail__label" id="t-earlier">Earlier teaching</h2>
+    <div class="rail__body">
+      <ul class="entries entries--compact" role="list">
+        {%- for e in teaching.earlier %}
+        <li class="entry">
+          <div class="entry__head">
+            <p class="entry__title">{{ e.role }}{% if e.course %}, {{ e.course }}{% endif %}</p>
+            <p class="entry__when">{{ e.period }}</p>
+          </div>
+          <p class="entry__sub">{{ e.institution }}</p>
+        </li>
+        {%- endfor %}
+      </ul>
+    </div>
+  </section>
+  {%- endif %}
+</div>

@@ -1,0 +1,152 @@
+---
+layout: default
+---
+{%- assign profile = site.data.profile -%}
+{%- assign pubs = site.data.publications -%}
+{%- assign nav = site.data.navigation -%}
+{%- assign join_url = nav.cta.url | default: "/group/#join" -%}
+{%- assign op = profile.openings -%}
+{%- assign op_closed = false -%}
+{%- if op.status == "closed" -%}{%- assign op_closed = true -%}{%- endif -%}
+
+<section class="hero" aria-labelledby="hero-name">
+  <div class="wrap hero__inner">
+    <div class="hero__photo">
+      {%- assign avatar = profile.avatar | default: "/images/avatar.jpg" -%}
+      {%- assign avatar_dims = site.data.image_sizes[avatar] %}
+      <picture>
+        {%- if profile.avatar and profile.avatar_fallback %}
+        <source srcset="{{ profile.avatar | relative_url }}" type="image/webp">
+        {%- endif %}
+        <img src="{{ profile.avatar_fallback | default: avatar | relative_url }}" alt="Portrait of {{ profile.name | default: 'Zhiwen Luo' }}"{% if avatar_dims %} width="{{ avatar_dims.w }}" height="{{ avatar_dims.h }}"{% else %} width="480" height="480"{% endif %} fetchpriority="high">
+      </picture>
+    </div>
+    <div class="hero__text">
+      <h1 class="hero__name" id="hero-name">{{ profile.name | default: "Zhiwen Luo" }}{% if profile.name_zh %} <span class="hero__zh" lang="zh-CN">{{ profile.name_zh }}</span>{% endif %}</h1>
+      <p class="hero__role">
+        <span class="hero__title">{{ profile.title }}</span>
+        <span class="hero__unit">
+          {%- if profile.department_url and profile.department_url != "" -%}
+          <a href="{{ profile.department_url }}">{{ profile.department }}</a>
+          {%- else -%}{{ profile.department }}{%- endif -%}
+          {%- if profile.faculty %}, {% if profile.faculty_url and profile.faculty_url != "" %}<a href="{{ profile.faculty_url }}">{{ profile.faculty }}</a>{% else %}{{ profile.faculty }}{% endif %}{% endif %}</span>
+        <span class="hero__unit">
+          {%- if profile.university_url and profile.university_url != "" -%}
+          <a href="{{ profile.university_url }}">{{ profile.university }}</a>
+          {%- else -%}{{ profile.university }}{%- endif -%}
+          {%- if profile.university_short %} ({{ profile.university_short }}){% endif %}</span>
+      </p>
+      {%- if profile.location or profile.office %}
+      <p class="hero__loc">{% include zl-icon.html name="location" %}<span>{% if profile.office and profile.office != "" %}Office {{ profile.office }}{% if profile.location %} · {% endif %}{% endif %}{{ profile.location }}</span></p>
+      {%- endif %}
+      {%- if op.headline and op.headline != "" and op_closed == false %}
+      <p class="hero__recruit"><a class="recruit-pill" href="{{ join_url | relative_url }}"><span class="recruit-pill__dot" aria-hidden="true"></span><span>{{ op.pill | default: op.headline }}</span>{% include zl-icon.html name="arrow" %}</a></p>
+      {%- endif %}
+      <div class="hero__bio">
+        {{ profile.bio_md | markdownify }}
+      </div>
+
+    </div>
+    <div class="hero__side">
+    <ul class="hero__links" aria-label="Contact and profiles">
+      {%- if profile.email %}
+      <li><a class="hero-link" href="mailto:{{ profile.email }}" data-copy="{{ profile.email }}" title="Copy or write to {{ profile.email }}">{% include zl-icon.html name="email" %}<span>{{ profile.email }}</span></a></li>
+      {%- endif %}
+      {%- for l in profile.links %}{% if l.url and l.url != "" %}
+      <li><a class="hero-link" href="{{ l.url }}" rel="me noopener">{% include zl-icon.html name=l.key %}<span>{{ l.label }}</span></a></li>
+      {%- endif %}{% endfor %}
+      {%- if profile.cv_pdf and profile.cv_pdf != "" %}
+      <li><a class="hero-link" href="{{ profile.cv_pdf | relative_url }}">{% include zl-icon.html name="cv" %}<span>CV (PDF)</span></a></li>
+      {%- endif %}
+    </ul>
+    {% include zl-scholar.html variant="card" %}
+    </div>
+  </div>
+</section>
+
+{%- assign home_topic_count = 0 -%}
+{%- for t in site.data.topics -%}{%- if t.home -%}{%- assign home_topic_count = home_topic_count | plus: 1 -%}{%- endif -%}{%- endfor -%}
+{%- if home_topic_count > 0 %}
+<section class="section section--research" id="research" aria-labelledby="research-h">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="section-title" id="research-h">Research</h2>
+      <a class="section-more" href="{{ '/publications/' | relative_url }}">Publications{% include zl-icon.html name="arrow" %}</a>
+    </div>
+    <ul class="themes" role="list">
+      {%- assign theme_i = 0 -%}
+      {%- for t in site.data.topics %}{% if t.home %}
+      {%- assign theme_i = theme_i | plus: 1 -%}
+      <li class="theme t-{{ t.key }}">
+        {% include zl-mark.html variant=theme_i %}
+        <h3 class="theme__name">{% include zl-nb.html text=t.name %}</h3>
+        {%- if t.blurb %}
+        <p class="theme__blurb">{{ t.blurb }}</p>
+        {%- endif %}
+      </li>
+      {%- endif %}{% endfor %}
+    </ul>
+  </div>
+</section>
+{%- endif %}
+
+{%- assign has_news = false -%}
+{%- if site.data.news and site.data.news.size > 0 -%}{%- assign has_news = true -%}{%- endif -%}
+{%- assign has_openings = false -%}
+{%- if op and op.headline and op.headline != "" -%}{%- assign has_openings = true -%}{%- endif -%}
+{%- if has_news or has_openings %}
+<div class="wrap home-row{% unless has_news and has_openings %} home-row--single{% endunless %}">
+  {%- if has_news %}
+  <section class="home-news" id="news" aria-labelledby="news-h">
+    <div class="section-head">
+      <h2 class="section-title" id="news-h">News</h2>
+    </div>
+    {% include zl-news.html items=site.data.news id="news-list" match="#openings" %}
+  </section>
+  {%- endif %}
+  {%- if has_openings %}
+  <section class="openings{% if op_closed %} openings--closed{% endif %}" id="openings" aria-labelledby="openings-h">
+    <div class="openings__art" aria-hidden="true">{% include zl-sphere.html %}</div>
+    <div class="openings__text">
+      {%- if op_closed %}
+      <h2 class="openings__title" id="openings-h">{{ op.closed_headline | default: "Not recruiting at the moment" }}</h2>
+      <div class="openings__body">{{ op.closed_text_md | default: "I am not taking new students right now. This page will say when positions open again." | markdownify }}</div>
+      <p class="openings__actions"><a class="btn btn--ghost-dark" href="{{ '/group/' | relative_url }}">About the group{% include zl-icon.html name="arrow" %}</a></p>
+      {%- else %}
+      <h2 class="openings__title" id="openings-h">{{ op.headline }}</h2>
+      <div class="openings__body">{{ op.text_md | default: op.text | markdownify }}</div>
+      <p class="openings__actions">
+        <a class="btn btn--on-dark" href="{{ join_url | relative_url }}">How to apply{% include zl-icon.html name="arrow" %}</a>
+        {%- if profile.email %}
+        <a class="btn btn--ghost-dark" href="mailto:{{ profile.email }}" data-copy="{{ profile.email }}">{% include zl-icon.html name="email" %}<span>Email me</span></a>
+        {%- endif %}
+      </p>
+      {%- endif %}
+      {%- if op.updated and op.updated != "" %}
+      <p class="openings__updated">Updated <time datetime="{{ op.updated }}">{% include zl-month.html date=op.updated %}</time></p>
+      {%- endif %}
+    </div>
+  </section>
+  {%- endif %}
+</div>
+{%- endif %}
+
+{%- assign featured_count = 0 -%}
+{%- for p in pubs -%}{%- if p.featured -%}{%- assign featured_count = featured_count | plus: 1 -%}{%- endif -%}{%- endfor -%}
+{%- if featured_count > 0 %}
+<section class="section section--selected" id="selected" aria-labelledby="selected-h">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="section-title" id="selected-h">Selected publications</h2>
+      <a class="section-more" href="{{ '/publications/' | relative_url }}">All publications ({{ pubs.size }}){% include zl-icon.html name="arrow" %}</a>
+    </div>
+    <p class="section-note"><span class="eq">†</span> Equal contribution / co-first author.</p>
+    <div class="feats">
+      {%- for pub in pubs %}{% if pub.featured %}
+      {% include zl-pub.html pub=pub mode="card" %}
+      {%- endif %}{% endfor %}
+    </div>
+    <p class="section-foot"><a class="btn btn--outline" href="{{ '/publications/' | relative_url }}">All publications ({{ pubs.size }}){% include zl-icon.html name="arrow" %}</a></p>
+  </div>
+</section>
+{%- endif %}

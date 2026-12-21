@@ -1,163 +1,87 @@
-# Welcome to Jekyll!
-#
-# This config file is meant for settings that affect your entire site, values
-# which you are expected to set up once and rarely need to edit after that.
-# For technical reasons, this file is *NOT* reloaded automatically when you use
-# `jekyll serve`. If you change this file, please restart the server process.
+# Site configuration for zhiwenluoo.github.io
+# Built by the classic GitHub Pages Jekyll (github-pages gem, Jekyll 3.10).
+# Restart `jekyll serve` after editing this file.
 
-# Site Settings
-title                    : "Zhiwen Luo (罗智文)"
-description              : "Assistant Professor at Beijing Normal-Hong Kong Baptist University"
-repository               : "zhiwenluoo/zhiwenluoo.github.io"
-google_scholar_stats_use_cdn : true
+title: "Zhiwen Luo (罗智文)"
+description: "Zhiwen Luo is an Assistant Professor of Computer Science at Beijing Normal-Hong Kong Baptist University (BNBU), working on geometric representation learning, deep generative models, clustering and neural topic modeling."
+url: "https://zhiwenluoo.github.io"
+baseurl: ""
+repository: "zhiwenluoo/zhiwenluoo.github.io"
+lang: "en"
 
-# google analytics
-google_analytics_id      :  # get google_analytics_id from https://analytics.google.com/analytics/
+# Search-engine verification codes (optional). The theme does not load Google Analytics,
+# because Google scripts are blocked for most visitors in mainland China.
+google_analytics_id:
+google_site_verification:
+bing_site_verification:
+baidu_site_verification:
 
-# SEO Related
-google_site_verification :  # get google_site_verification from https://search.google.com/search-console/about
-bing_site_verification   :  # get bing_site_verification from https://www.bing.com/webmasters/about
-baidu_site_verification  :  # get baidu_site_verification from https://ziyuan.baidu.com/login/index?u=/site/index
+# Optional visitor map, shown small in the Home page footer (image mode, loaded after the page).
+# Nothing is rendered and no request is made while both `id` and `image_url` are empty.
+#   provider:  mapmyvisitors | clustrmaps
+#   id:        the d= token from the provider's embed code (mapmyvisitors)
+#   color:     cl= background colour, hex without # (optional)
+#   image_url: full image URL copied from the provider; overrides provider/id (use this for clustrmaps)
+#   link:      optional public stats page the map links to
+visitor_map:
+  provider: mapmyvisitors
+  id: ""
+  color: "ffffff"
+  image_url: ""
+  link: ""
 
-# Site Author
-author:
-  name             : "Zhiwen Luo"
-  avatar           : "images/avatar.png"
-  bio              : ""
-  location         : "Zhuhai, China"
-  employer         :
-  pubmed           : 
-  googlescholar    : "https://scholar.google.ca/citations?user=dD_Yxd4AAAAJ&hl=en"
-  email            : "zhiwenluo@bnbu.edu.cn"
-  researchgate     :  # e.g., "https://www.researchgate.net/profile/yourprofile"
-  uri              :
-  bitbucket        :
-  codepen          :
-  dribbble         :
-  flickr           :
-  facebook         :
-  foursquare       :
-  github           : "zluo-luck" # e.g., "zluo-luck"
-  google_plus      :
-  keybase          :
-  instagram        :
-  impactstory      : # e.g., "https://profiles.impactstory.org/u/xxxx-xxxx-xxxx-xxxx"
-  lastfm           :
-  linkedin         : "zhiwen-luo" # e.g., 
-  dblp             : # e.g., "https://dblp.org/pid/xx/xxxx.html"
-  orcid            : # e.g., "https://orcid.org/xxxx"
-  pinterest        :
-  soundcloud       :
-  stackoverflow    : # http://stackoverflow.com/users/123456/username
-  steam            :
-  tumblr           :
-  twitter          : 
-  vine             :
-  weibo            :
-  xing             :
-  youtube          :
-  wikipedia        :
-
-
-# Reading Files
-include:
-  - .htaccess
-  - _pages
-  - files
-exclude:
-  - docs
-  - google_scholar_crawler
-  - "*.sublime-project"
-  - "*.sublime-workspace"
-  - .asset-cache
-  - .bundle
-  - .jekyll-assets-cache
-  - .sass-cache
-  - .github
-  - CHANGELOG
-  - Capfile
-  - Gemfile
-  - Gruntfile.js
-  - LICENSE
-  - README
-  - Rakefile
-  - assets/js/_main.js
-  - assets/js/plugins
-  - assets/js/vendor
-  - config
-  - gulpfile.js
-  - log
-  - node_modules
-  - package.json
-  - tmp
-  - vendor
-keep_files:
-  - .git
-  - .svn
-encoding: "utf-8"
-markdown_ext: "markdown,mkdown,mkdn,mkd,md"
-
-
-# Conversion
+# Markdown
 markdown: kramdown
 highlighter: rouge
-lsi: false
-excerpt_separator: "\n\n"
-incremental: false
-
-
-# Markdown Processing
 kramdown:
   input: GFM
   hard_wrap: false
   auto_ids: true
-  footnote_nr: 1
   entity_output: as_char
-  toc_levels: 1..6
   smart_quotes: lsquo,rsquo,ldquo,rdquo
-  enable_coderay: false
 
-# Defaults
+timezone: Asia/Shanghai
+encoding: "utf-8"
+permalink: pretty
+
+plugins:
+  - jekyll-sitemap
+  - jekyll-redirect-from
+
+include:
+  - _pages
+
+exclude:
+  # old AcadHomepage theme files (no longer used by the new layouts)
+  - _pages/includes
+  - assets/css/main.scss
+  - assets/css/collapse.css
+  - assets/js/_main.js
+  - assets/js/collapse.js
+  - assets/js/main.min.js
+  - assets/js/plugins
+  - assets/js/vendor
+  - assets/fonts
+  - docs
+  - google_scholar_crawler
+  # repo tooling and notes (not part of the website)
+  - tools
+  - notes
+  - SPEC.md
+  - _src_papers
+  - README.md
+  - LICENSE
+  - Gemfile
+  - Gemfile.lock
+  - run_server.sh
+  - push.sh
+  - vendor
+  - node_modules
+  - .github
+
 defaults:
-  # _pages
   - scope:
       path: ""
       type: pages
     values:
       layout: default
-      author_profile: true
-
-
-# Sass/SCSS
-sass:
-  sass_dir: _sass
-  style: compressed # http://sass-lang.com/documentation/file.SASS_REFERENCE.html#output_style
-
-
-# Outputting
-permalink: /:categories/:title/
-timezone: Asia/Shanghai # http://en.wikipedia.org/wiki/List_of_tz_database_time_zones
-
-
-# Plugins
-plugins:
-  - jekyll-paginate
-  - jekyll-sitemap
-  - jekyll-gist
-  - jekyll-feed
-  - jekyll-redirect-from
-# mimic GitHub Pages with --safe
-whitelist:
-  - jekyll-paginate
-  - jekyll-sitemap
-  - jekyll-gist
-  - jekyll-feed
-  - jemoji
-
-
-# HTML Compression
-# - http://jch.penibelst.de/
-compress_html:
-  clippings: all
-  ignore:
-    envs: development

@@ -1,22 +1,8 @@
-# main links links
+# Top navigation. `url` is site-relative; the layout adds relative_url.
 main:
-  - title: "About Me"
-    url: "/#about-me"
-
-  - title: "News"
-    url: "/#-news"
-
-  - title: "Publications"
-    url: "/#-publications"
-
-  - title: "Honors and Awards"
-    url: "/#-honors-and-awards"
-
-  - title: "Service"
-    url: "/#-academic-service"
-
-  - title: "Educations"
-    url: "/#-educations"
-
-  - title: "Internships"
-    url: "/#-internships"
+  - { title: "Home", url: "/" }
+  - { title: "Publications", url: "/publications/" }
+  - { title: "Group", url: "/group/" }
+  - { title: "Teaching", url: "/teaching/" }
+  - { title: "Bio", url: "/bio/" }
+cta: { title: "Join us", url: "/group/#join" }

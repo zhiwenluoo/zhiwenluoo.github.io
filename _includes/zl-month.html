@@ -1,0 +1,5 @@
+{%- comment -%} Formats "YYYY-MM" (or "YYYY-MM-DD", or "YYYY") as "Mon YYYY". Param: date {%- endcomment -%}
+{%- assign _mparts = include.date | append: "" | split: "-" -%}
+{%- assign _mnames = "Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec" | split: "," -%}
+{%- assign _mi = _mparts[1] | plus: 0 | minus: 1 -%}
+{%- if _mparts.size > 1 and _mi >= 0 and _mi < 12 %}{{ _mnames[_mi] }} {% endif %}{{ _mparts[0] -}}

@@ -1,0 +1,40 @@
+# Group page. intro_md is the one-line welcome at the top.
+intro_md: |
+  Frontier topics, real support, hands-on supervision and a friendly team without the rat race, with a quick path to top-venue papers. All that is missing is you!
+
+join:
+  text_md: |
+    **One fully funded PhD position is open for 2027.** I am also recruiting research assistants (RAs). Email me your CV and transcripts.
+
+# Chinese version of the same text.
+join_zh_md: |
+  **目前还有 1 个全奖博士生名额（2027 年入学）**，同时招收研究助理（RA）。欢迎将简历和成绩单发送至 [zhiwenluo@bnbu.edu.cn](mailto:zhiwenluo@bnbu.edu.cn)。
+
+# PhD programme facts, from the BNBU Graduate School website (checked Dec 2026).
+# Check the programme page each admission cycle; it is the authoritative source.
+phd_programme:
+  title: "PhD in Computer Science and Technology at BNBU"
+  title_zh: "北师港浸大 计算机科学与技术 博士项目"
+  requirements_md: |
+    - **Degree:** a master's degree, or a bachelor's degree with first-class honours and strong research experience. Other qualifications may be accepted with an admission exam.
+    - **English** (if English is not your first language and your bachelor's was not taught in English): IELTS Academic 6.5 with every part at least 5.5, TOEFL iBT 79, or CET-6 500 with grade B in the CET Spoken English Test. See the programme page for TOEFL sub-scores.
+    - **Study:** 4 years full-time, taught in English, fall intake. Applications for the 2027 intake are open.
+    - **Studentships:** full-time students can be awarded merit-based studentships.
+    - **How to apply:** email me your CV and transcripts first, then submit the online application.
+  requirements_zh_md: |
+    - **学历：** 硕士学位；或一等荣誉学士学位，并有突出的科研成果或经历。其他学历经研究生院认可、通过入学考试后也可申请。
+    - **英语**（母语非英语且本科非全英文授课者）：雅思学术类 6.5（各单项不低于 5.5）、托福 iBT 79，或大学英语六级 500 分且口语考试 B 级。托福单项要求见项目页面。
+    - **学制：** 全日制 4 年，全英文授课，秋季入学。2027 年入学申请现已开放。
+    - **奖助学金：** 全日制学生可获择优发放的奖助学金。
+    - **申请方式：** 请先将简历和成绩单发给我，再在线提交申请。
+  links:
+    - { label: "Programme page", label_zh: "项目介绍", url: "https://gs.bnbu.edu.cn/graduate1/Research_Postgraduate_Programme/Computer_Science_and_Technology.htm" }
+    - { label: "中文页面", url: "https://gs.bnbu.edu.cn/graduate/graduate1/yjxyjskc/Computer_Science_and_Technology.htm" }
+    - { label: "Admission requirements", label_zh: "入学要求", url: "https://gs.bnbu.edu.cn/info/1043/1101.htm" }
+    - { label: "Apply online", label_zh: "在线申请", url: "https://rpgadmission.bnbu.edu.cn/" }
+  contact: "Graduate School: gs@bnbu.edu.cn"
+
+# Add students here when the group grows; the Members section appears automatically.
+members:
+  current: []
+  alumni: []

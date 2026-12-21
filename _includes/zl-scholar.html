@@ -1,0 +1,35 @@
+{%- comment -%}
+  Google Scholar summary from _data/scholar.json (written by the weekly GitHub Action
+  in .github/workflows/google_scholar_crawler.yaml). Renders nothing until that file exists.
+  Param: variant = "card" (home page, default) or "inline" (publications page).
+{%- endcomment -%}
+{%- assign _gs = site.data.scholar -%}
+{%- if _gs and _gs.citations -%}
+{%- assign _gs_url = _gs.profile_url -%}
+{%- if _gs_url == nil or _gs_url == "" -%}
+  {%- for _l in site.data.profile.links -%}{%- if _l.key == "scholar" -%}{%- assign _gs_url = _l.url -%}{%- endif -%}{%- endfor -%}
+{%- endif -%}
+{%- if include.variant == "inline" %}
+<p class="gs-inline">
+  <a href="{{ _gs_url }}" rel="noopener">{% include zl-icon.html name="scholar" %}<span>Google Scholar</span></a>:
+  <strong>{{ _gs.citations }}</strong> citations{% if _gs.h_index %}, h-index <strong>{{ _gs.h_index }}</strong>{% endif %}{% if _gs.i10_index %}, i10-index <strong>{{ _gs.i10_index }}</strong>{% endif %}
+  {%- if _gs.updated %} <span class="gs-inline__asof">(updated {% include zl-month.html date=_gs.updated %})</span>{% endif %}
+</p>
+{%- else %}
+<a class="gs-card" href="{{ _gs_url }}" rel="noopener" aria-label="Google Scholar: {{ _gs.citations }} citations{% if _gs.h_index %}, h-index {{ _gs.h_index }}{% endif %}">
+  <span class="gs-card__head">{% include zl-icon.html name="scholar" %}<span>Google Scholar</span></span>
+  <span class="gs-card__stats">
+    <span class="gs-stat"><span class="gs-stat__num">{{ _gs.citations }}</span><span class="gs-stat__lab">Citations</span></span>
+    {%- if _gs.h_index %}
+    <span class="gs-stat"><span class="gs-stat__num">{{ _gs.h_index }}</span><span class="gs-stat__lab">h-index</span></span>
+    {%- endif %}
+    {%- if _gs.i10_index %}
+    <span class="gs-stat"><span class="gs-stat__num">{{ _gs.i10_index }}</span><span class="gs-stat__lab">i10-index</span></span>
+    {%- endif %}
+  </span>
+  {%- if _gs.updated %}
+  <span class="gs-card__asof">Updated {% include zl-month.html date=_gs.updated %}</span>
+  {%- endif %}
+</a>
+{%- endif %}
+{%- endif -%}

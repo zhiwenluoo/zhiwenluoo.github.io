@@ -1,0 +1,111 @@
+{%- comment -%}
+  One publication. Params:
+    pub   - an entry of site.data.publications (required)
+    mode  - "card" (home page: figure, title, authors, summary) or "list" (publications page, text only; default)
+  Variables are prefixed with _ because Jekyll includes share the caller's scope.
+  If images/papers/<name>-800.webp exists next to <name>.webp, it is offered through srcset;
+  the full-size file is what the lightbox opens.
+{%- endcomment -%}
+{%- assign _p = include.pub -%}
+{%- assign _mode = include.mode | default: "list" -%}
+{%- assign _img = _p.image -%}
+{%- assign _dims = nil -%}
+{%- assign _img800 = nil -%}
+{%- if _img and _img != "" -%}
+  {%- assign _dims = site.data.image_sizes[_img] -%}
+  {%- unless _dims -%}
+    {%- assign _img_key = _img | remove_first: "/" -%}
+    {%- assign _dims = site.data.image_sizes[_img_key] -%}
+  {%- endunless -%}
+  {%- assign _cand = _img | replace: ".webp", "-800.webp" -%}
+  {%- if _cand != _img -%}
+    {%- for _sf in site.static_files -%}
+      {%- if _sf.path == _cand -%}{%- assign _img800 = _cand -%}{%- break -%}{%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+{%- else -%}
+  {%- assign _img = nil -%}
+{%- endif -%}
+{%- capture _title_txt %}{% include zl-nb.html text=_p.title %}{% endcapture -%}
+{%- capture _title -%}
+  {%- if _p.links.paper and _p.links.paper != "" -%}
+    <a href="{{ _p.links.paper }}">{{ _title_txt }}</a>
+  {%- else -%}
+    {{ _title_txt }}
+  {%- endif -%}
+{%- endcapture -%}
+{%- capture _authors -%}
+  {%- for _a in _p.authors -%}
+    {%- assign _an = _a | escape | replace: " ", "&nbsp;" | replace: "†", '<span class="eq" title="Equal contribution">†</span>' -%}
+    {%- if _a contains "Zhiwen Luo" -%}<strong class="me">{{ _an }}</strong>{%- else -%}{{ _an }}{%- endif -%}
+    {%- unless forloop.last %}, {% endunless -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- capture _badge -%}<span class="venue venue--{{ _p.type | default: 'other' }}">{{ _p.venue_short }}</span>{%- endcapture -%}
+{%- capture _award -%}
+  {%- if _p.award and _p.award != "" -%}
+    <span class="award">{% include zl-icon.html name="award" %}<span>{{ _p.award }}</span></span>
+  {%- endif -%}
+{%- endcapture -%}
+{%- capture _links -%}
+  {%- if _p.links.paper and _p.links.paper != "" %}<a class="pub-link" href="{{ _p.links.paper }}">{% include zl-icon.html name="paper" %}<span>Paper</span>{% include zl-icon.html name="external" %}</a>{% endif -%}
+  {%- if _p.links.arxiv and _p.links.arxiv != "" %}<a class="pub-link" href="{{ _p.links.arxiv }}">{% include zl-icon.html name="arxiv" %}<span>arXiv</span></a>{% endif -%}
+  {%- if _p.links.code and _p.links.code != "" %}<a class="pub-link" href="{{ _p.links.code }}">{% include zl-icon.html name="code" %}<span>Code</span></a>{% endif -%}
+  {%- if _p.links.project and _p.links.project != "" %}<a class="pub-link" href="{{ _p.links.project }}">{% include zl-icon.html name="project" %}<span>Project</span></a>{% endif -%}
+{%- endcapture -%}
+{%- if _mode == "card" -%}
+  {%- assign _sizes = "(min-width: 60rem) 31rem, (min-width: 45rem) 44rem, 92vw" -%}
+{%- else -%}
+  {%- assign _sizes = "(max-width: 45rem) 92vw, (max-width: 60rem) 22rem, 12.5rem" -%}
+{%- endif -%}
+{%- capture _figure -%}
+  {%- if _img -%}
+  <a class="zoomable" href="{{ _img | relative_url }}" data-caption="{{ _p.title | escape }}">
+    <img src="{{ _img | relative_url }}"{% if _img800 %} srcset="{{ _img800 | relative_url }} 800w, {{ _img | relative_url }} {{ _dims.w | default: 1400 }}w" sizes="{{ _sizes }}"{% endif %} alt="{{ _p.image_alt | default: _p.title | escape }}"{% if _dims %} width="{{ _dims.w }}" height="{{ _dims.h }}"{% endif %} loading="lazy" decoding="async">
+    <span class="zoomable__hint">{% include zl-icon.html name="expand" %}<span class="visually-hidden">Enlarge figure</span></span>
+  </a>
+  {%- endif -%}
+{%- endcapture -%}
+
+{%- if _mode == "card" %}
+<article class="feat{% if _img %} feat--fig{% endif %}" id="feat-{{ _p.id }}">
+  {%- if _img %}
+  <div class="feat__fig">
+    <p class="feat__badge">{{ _badge }}</p>
+    {{ _figure }}
+  </div>
+  {%- endif %}
+  <div class="feat__body">
+    {%- assign _aw = _award | strip %}
+    {%- if _img == nil %}
+    <p class="feat__venue">{{ _badge }}{{ _aw }}</p>
+    {%- elsif _aw != "" %}
+    <p class="feat__venue">{{ _aw }}</p>
+    {%- endif %}
+    <h3 class="feat__title">{{ _title }}</h3>
+    <p class="pub__authors">{{ _authors }}</p>
+    <p class="pub__venue">{{ _p.venue }}{% if _p.note and _p.note != "" %} <span class="pub__note">({{ _p.note }})</span>{% endif %}</p>
+    {%- if _p.summary and _p.summary != "" %}
+    <p class="feat__summary">{% include zl-nb.html text=_p.summary %}</p>
+    {%- endif %}
+    {%- assign _l = _links | strip -%}
+    {%- if _l != "" %}
+    <p class="pub__links">{{ _l }}</p>
+    {%- endif %}
+  </div>
+</article>
+{%- else %}
+<li class="pub" id="{{ _p.id }}" data-type="{{ _p.type }}">
+  <div class="pub__badge">{{ _badge }}</div>
+  <div class="pub__main">
+    <h3 class="pub__title">{{ _title }}</h3>
+    <p class="pub__authors">{{ _authors }}</p>
+    <p class="pub__venue">{{ _p.venue }}{% if _p.note and _p.note != "" %} <span class="pub__note">({{ _p.note }})</span>{% endif %}</p>
+    {%- assign _l = _links | strip -%}
+    {%- assign _aw = _award | strip -%}
+    {%- if _l != "" or _aw != "" %}
+    <p class="pub__links">{{ _aw }}{{ _l }}</p>
+    {%- endif %}
+  </div>
+</li>
+{%- endif -%}

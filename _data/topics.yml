@@ -1,0 +1,22 @@
+# Research themes shown on the home page, in this order.
+# The keys set the colour of each theme's small sphere icon.
+
+- key: geometric
+  name: "Representation Learning"
+  blurb: "Geometry-aware representations on hyperspheres and in hyperbolic space, using von Mises-Fisher and Watson distributions to model directional, axial and hierarchical structure."
+  home: true
+
+- key: generative
+  name: "Generative Models"
+  blurb: "Deep generative models with hyperspherical latent spaces, including variational and Wasserstein autoencoders, Bayesian nonparametric mixture priors and diffusion models."
+  home: true
+
+- key: clustering
+  name: "Clustering"
+  blurb: "Deep clustering in learned latent spaces for high-dimensional, multi-view, incomplete and hierarchical data, including federated and mixture-of-experts settings."
+  home: true
+
+- key: multimodal
+  name: "Multimodal Learning"
+  blurb: "Joint models of text, images and speech for multimodal topic discovery, multimodal clustering and explainable recommendation with large language models."
+  home: true

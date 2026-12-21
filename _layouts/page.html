@@ -1,0 +1,11 @@
+---
+layout: default
+---
+{%- comment -%}
+  Generic layout for simple Markdown pages (title + optional lead + prose).
+  The main pages (publications, group, teaching, cv) use layout: default and build their own heads.
+{%- endcomment -%}
+{% include zl-page-head.html title=page.title lead=page.lead %}
+<div class="wrap wrap--text prose">
+{{ content }}
+</div>

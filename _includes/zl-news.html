@@ -1,0 +1,31 @@
+{%- comment -%}
+  News window. Params: items (array, newest first), id (optional),
+  match (optional CSS selector: on wide screens the box ends level with that element, e.g. "#openings").
+  - An item with `pinned: true` (at most one) is shown above the scroll area and not repeated in it.
+  - Every other item is in the HTML. The list scrolls inside a fixed-height box on wide screens.
+  - site.js adds: fades where there is more to scroll, a "New" chip for items < 90 days old
+    (from data-date), and on narrow screens a "Show all news (N)" toggle instead of nested scrolling.
+{%- endcomment -%}
+{%- assign _items = include.items -%}
+{%- assign _id = include.id | default: "news-list" -%}
+{%- assign _pinned = nil -%}
+{%- for _n in _items -%}{%- if _n.pinned and _pinned == nil -%}{%- assign _pinned = _n -%}{%- endif -%}{%- endfor -%}
+{%- if _pinned %}
+<div class="news__pinned news__item--{{ _pinned.kind | default: 'other' }}" data-date="{{ _pinned.date }}">
+  <p class="news__pinned-label">Pinned</p>
+  <div class="news__text">{{ _pinned.text_md | default: _pinned.text | markdownify | remove: "<p>" | remove: "</p>" | strip }}</div>
+</div>
+{%- endif %}
+<div class="news-box" data-news-box{% if include.match %} data-match="{{ include.match }}"{% endif %}>
+  <div class="news-box__scroll" id="{{ _id }}" tabindex="0" role="region" aria-label="News, scrollable">
+    <ol class="news" role="list">
+      {%- for _n in _items %}
+      {%- if _pinned and _n == _pinned %}{% continue %}{% endif %}
+      <li class="news__item news__item--{{ _n.kind | default: 'other' }}" data-date="{{ _n.date }}">
+        <time class="news__date" datetime="{{ _n.date }}">{% include zl-month.html date=_n.date %}</time>
+        <div class="news__text">{{ _n.text_md | default: _n.text | markdownify | remove: "<p>" | remove: "</p>" | strip }}</div>
+      </li>
+      {%- endfor %}
+    </ol>
+  </div>
+</div>

@@ -1,0 +1,15 @@
+# News, newest first. date: "YYYY-MM". kind: paper | career | award | talk | other.
+# Keep each item to one short line.
+
+- { date: "2026-12", kind: paper,  text_md: "One paper accepted by **Knowledge-Based Systems**." }
+- { date: "2026-10", kind: paper,  text_md: "One paper accepted by **IEEE TNNLS**." }
+- { date: "2026-09", kind: paper,  text_md: "One paper accepted at **NeurIPS 2026**." }
+- { date: "2026-08", kind: career, text_md: "Joined **BNBU** as an Assistant Professor." }
+- { date: "2026-08", kind: paper,  text_md: "One paper accepted at **EMNLP 2026**." }
+- { date: "2026-07", kind: paper,  text_md: "Two papers accepted at **ACM MM 2026**." }
+- { date: "2026-06", kind: career, text_md: "Defended my PhD at **Concordia University**." }
+- { date: "2026-04", kind: paper,  text_md: "One paper accepted at **IJCAI 2026**." }
+- { date: "2026-04", kind: paper,  text_md: "One paper accepted at **SIGIR 2026**." }
+- { date: "2026-03", kind: paper,  text_md: "One paper accepted at **IJCNN 2026**." }
+- { date: "2026-03", kind: paper,  text_md: "Two papers accepted at **ICME 2026**." }
+- { date: "2026-01", kind: paper,  text_md: "One paper accepted at **ICASSP 2026**." }

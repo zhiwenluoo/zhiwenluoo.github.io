@@ -1,0 +1,38 @@
+name: "Zhiwen Luo"
+name_zh: "罗智文"
+title: "Assistant Professor"
+department: "Department of Computer Science"
+faculty: "Faculty of Science and Technology"
+university: "Beijing Normal-Hong Kong Baptist University"
+university_short: "BNBU"
+university_url: "https://www.bnbu.edu.cn/en/"
+# Leave empty until the department has its own page.
+department_url: ""
+# Faculty of Science and Technology home page.
+faculty_url: "https://fst.bnbu.edu.cn/en/index.htm"
+location: "Zhuhai, Guangdong, China"
+office: "T3-602-R1"
+email: "zhiwenluo@bnbu.edu.cn"
+avatar: "/images/avatar.webp"
+avatar_fallback: "/images/avatar.jpg"
+# Leave empty to hide the CV link.
+cv_pdf: ""
+links:
+  - { key: scholar,  label: "Google Scholar", url: "https://scholar.google.ca/citations?user=dD_Yxd4AAAAJ&hl=en" }
+  - { key: github,   label: "GitHub",   url: "https://github.com/zluo-luck" }
+  - { key: linkedin, label: "LinkedIn", url: "https://www.linkedin.com/in/zhiwen-luo/" }
+  - { key: orcid,    label: "ORCID",    url: "https://orcid.org/0000-0003-2997-8769" }
+bio_md: |
+  I am an Assistant Professor in the **Department of Computer Science** at **Beijing Normal-Hong Kong Baptist University (BNBU)**. I received my PhD in Information and Systems Engineering from **Concordia University**, Montreal, Canada, in 2026, where I was advised by [Prof. Nizar Bouguila](https://scholar.google.com/citations?user=JF6jrN8AAAAJ&hl=en). Before that, I earned an MASc in Information Systems Security at Concordia and a BS in Computer Science at George Mason University.
+
+  My research is in machine learning, centered on probabilistic and geometry-aware representation learning. I study how the geometry of a latent space, such as the hypersphere or hyperbolic space, can be built into deep generative models so that they capture the directional, hierarchical and multimodal structure of real data. I apply these models to deep clustering, neural topic modeling and multimodal learning across text, images and speech.
+
+  My work appears at venues including **NeurIPS, KDD, ACM MM, SIGIR, WWW, IJCAI and EMNLP**, and in journals such as *IEEE TNNLS*, *ACM TKDD*, *Neural Networks* and *Knowledge-Based Systems*.
+short_bio: "Zhiwen Luo (罗智文) is an Assistant Professor in the Department of Computer Science at Beijing Normal-Hong Kong Baptist University (BNBU), working on representation learning, generative models, clustering and multimodal learning."
+openings:
+  status: open          # open | closed
+  updated: ""           # optional, "YYYY-MM"
+  pill: "1 fully funded PhD position open for 2027"
+  headline: "One fully funded PhD position is open for 2027."
+  text_md: |
+    I am also recruiting research assistants (RAs). Email me your CV and transcripts.

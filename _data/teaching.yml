@@ -1,0 +1,7 @@
+current:
+  - { code: "DS4023", title: "Machine Learning", term: "Fall 2026", institution: "BNBU" }
+  - { code: "COMP3013", title: "Database Management Systems", term: "Fall 2026", institution: "BNBU" }
+  - { code: "GFQR1003", title: "A Journey with Data", term: "Fall 2026", institution: "BNBU" }
+
+earlier:
+  - { role: "Teaching Assistant", course: "CS 211 Object-Oriented Programming", institution: "George Mason University", period: "Feb 2017 – May 2018" }

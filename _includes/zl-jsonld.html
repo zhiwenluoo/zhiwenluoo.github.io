@@ -1,0 +1,51 @@
+{%- assign profile = site.data.profile -%}
+{%- assign cv = site.data.cv -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": {{ profile.name | default: "Zhiwen Luo" | jsonify }},
+  {%- if profile.name_zh %}
+  "alternateName": {{ profile.name_zh | jsonify }},
+  {%- endif %}
+  "jobTitle": {{ profile.title | default: "Assistant Professor" | jsonify }},
+  "worksFor": {
+    "@type": "CollegeOrUniversity",
+    "name": {{ profile.university | jsonify }}
+    {%- if profile.university_url and profile.university_url != "" %},
+    "url": {{ profile.university_url | jsonify }}
+    {%- endif %}
+  },
+  {%- if cv.education and cv.education.size > 0 %}
+  "alumniOf": [
+    {%- assign seen = "" -%}
+    {%- assign first = true -%}
+    {%- for e in cv.education -%}
+      {%- capture marker %}|{{ e.institution }}|{% endcapture -%}
+      {%- unless seen contains marker %}
+      {%- unless first %},{% endunless %}
+    { "@type": "CollegeOrUniversity", "name": {{ e.institution | jsonify }} }
+      {%- assign first = false -%}
+      {%- assign seen = seen | append: marker -%}
+      {%- endunless -%}
+    {%- endfor %}
+  ],
+  {%- endif %}
+  {%- if profile.location %}
+  "workLocation": { "@type": "Place", "name": {{ profile.location | jsonify }} },
+  {%- endif %}
+  {%- if profile.email %}
+  "email": {{ profile.email | prepend: "mailto:" | jsonify }},
+  {%- endif %}
+  "image": {{ profile.avatar_fallback | default: profile.avatar | default: "/images/avatar.jpg" | absolute_url | jsonify }},
+  "url": {{ "/" | absolute_url | jsonify }},
+  "sameAs": [
+    {%- assign first = true -%}
+    {%- for l in profile.links -%}{%- if l.url and l.url != "" -%}
+    {%- unless first %},{% endunless %}
+    {{ l.url | jsonify }}
+    {%- assign first = false -%}
+    {%- endif -%}{%- endfor %}
+  ]
+}
+</script>

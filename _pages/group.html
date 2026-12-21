@@ -1,0 +1,131 @@
+---
+layout: default
+title: "Group"
+permalink: /group/
+body_class: group
+description: "Research group of Zhiwen Luo at BNBU and how prospective students can apply."
+---
+{%- assign group = site.data.group -%}
+{%- assign profile = site.data.profile -%}
+{%- assign op = profile.openings -%}
+{%- assign op_closed = false -%}
+{%- if op.status == "closed" -%}{%- assign op_closed = true -%}{%- endif -%}
+
+<header class="page-head">
+  <div class="wrap">
+    <h1 class="page-title">{{ group.title | default: "Research group" }}</h1>
+    {%- if group.intro_md %}
+    <div class="page-lead prose">{{ group.intro_md | markdownify }}</div>
+    {%- endif %}
+  </div>
+</header>
+
+<section class="join" id="join" aria-labelledby="join-h">
+  <div class="wrap join__inner">
+    <div class="join__head">
+      <h2 class="join__title" id="join-h">{{ group.join.title | default: "Join us" }}</h2>
+      {%- if op_closed %}
+      <p class="join__sub">{{ op.closed_headline | default: "Not recruiting at the moment" }}</p>
+      <div class="join__closed prose prose--dark">{{ op.closed_text_md | default: "I am not taking new students right now. This page will say when positions open again." | markdownify }}</div>
+      {%- endif %}
+      {%- if op.updated and op.updated != "" %}
+      <p class="join__meta"><span class="join__updated">Updated <time datetime="{{ op.updated }}">{% include zl-month.html date=op.updated %}</time></span></p>
+      {%- endif %}
+    </div>
+    <div class="join__art" aria-hidden="true">{% include zl-sphere.html %}</div>
+    {%- unless op_closed %}
+    <div class="join__grid">
+      {%- if group.join.text_md %}
+      <div class="join__col prose prose--dark">{{ group.join.text_md | markdownify }}</div>
+      {%- endif %}
+      {%- if group.join_zh_md and group.join_zh_md != "" %}
+      <div class="join__col join__col--zh prose prose--dark" id="join-zh" lang="zh-CN">{{ group.join_zh_md | markdownify }}</div>
+      {%- endif %}
+    </div>
+    {%- if profile.email %}
+    <p class="join__actions"><a class="btn btn--on-dark" href="mailto:{{ profile.email }}" data-copy="{{ profile.email }}">{% include zl-icon.html name="email" %}<span>{{ profile.email }}</span></a></p>
+    {%- endif %}
+    {%- assign phd = group.phd_programme %}
+    {%- if phd %}
+    <section class="phd" id="phd" aria-labelledby="phd-h">
+      <h3 class="phd__title" id="phd-h">{{ phd.title }}{% if phd.title_zh %} <span class="phd__title-zh" lang="zh-CN">{{ phd.title_zh }}</span>{% endif %}</h3>
+      <div class="join__grid phd__grid">
+        {%- if phd.requirements_md %}
+        <div class="join__col prose prose--dark phd__col">{{ phd.requirements_md | markdownify }}</div>
+        {%- endif %}
+        {%- if phd.requirements_zh_md %}
+        <div class="join__col join__col--zh prose prose--dark phd__col" lang="zh-CN">{{ phd.requirements_zh_md | markdownify }}</div>
+        {%- endif %}
+      </div>
+      {%- if phd.links and phd.links.size > 0 %}
+      <ul class="phd__links" role="list">
+        {%- for l in phd.links %}
+        <li><a class="btn btn--ghost-dark phd__link" href="{{ l.url }}" rel="noopener"{% if l.label_zh == nil %} lang="zh-CN"{% endif %}><span>{{ l.label }}</span>{% if l.label_zh %} <span class="phd__link-zh" lang="zh-CN">{{ l.label_zh }}</span>{% endif %}{% include zl-icon.html name="external" %}</a></li>
+        {%- endfor %}
+      </ul>
+      {%- endif %}
+      {%- if phd.contact %}
+      <p class="phd__contact">{{ phd.contact }}</p>
+      {%- endif %}
+    </section>
+    {%- endif %}
+    {%- endunless %}
+  </div>
+</section>
+
+{%- assign current = group.members.current -%}
+{%- assign alumni = group.members.alumni -%}
+{%- if current.size > 0 or alumni.size > 0 %}
+<section class="section" id="members" aria-labelledby="members-h">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="section-title" id="members-h">Members</h2>
+    </div>
+    <div class="rail">
+      <h3 class="rail__label">Current students</h3>
+      <div class="rail__body">
+        {%- if current and current.size > 0 %}
+        <ul class="people" role="list">
+          {%- for m in current %}
+          {%- assign nm = m.name | split: " " %}
+          <li class="person">
+            {%- if m.photo and m.photo != "" %}
+            <img class="person__photo" src="{{ m.photo | relative_url }}" alt="" width="64" height="64" loading="lazy" decoding="async">
+            {%- else %}
+            <span class="person__initials" aria-hidden="true">{{ nm.first | slice: 0 }}{% if nm.size > 1 %}{{ nm.last | slice: 0 }}{% endif %}</span>
+            {%- endif %}
+            <div class="person__text">
+              <p class="person__name">{% if m.url and m.url != "" %}<a href="{{ m.url }}">{{ m.name }}</a>{% else %}{{ m.name }}{% endif %}</p>
+              <p class="person__meta">{{ m.degree }}{% if m.institution %}, {{ m.institution }}{% endif %}{% if m.period %}<br>{{ m.period }}{% endif %}</p>
+              {%- if m.role and m.role != "" %}
+              <p class="person__role">{{ m.role }}</p>
+              {%- endif %}
+              {%- if m.topic and m.topic != "" %}
+              <p class="person__role">{{ m.topic }}</p>
+              {%- endif %}
+            </div>
+          </li>
+          {%- endfor %}
+        </ul>
+        {%- else %}
+        <p class="empty">No students are listed yet. <a href="#join">See how to join the group.</a></p>
+        {%- endif %}
+      </div>
+    </div>
+    <div class="rail">
+      <h3 class="rail__label">Alumni</h3>
+      <div class="rail__body">
+        {%- if alumni and alumni.size > 0 %}
+        <ul class="plain-list" role="list">
+          {%- for m in alumni %}
+          <li><strong>{{ m.name }}</strong>{% if m.degree %}, {{ m.degree }}{% endif %}{% if m.period %} ({{ m.period }}){% endif %}{% if m.now and m.now != "" %}. Now: {{ m.now }}{% endif %}</li>
+          {%- endfor %}
+        </ul>
+        {%- else %}
+        <p class="empty">None yet.</p>
+        {%- endif %}
+      </div>
+    </div>
+  </div>
+</section>
+{%- endif %}

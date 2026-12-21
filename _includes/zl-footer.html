@@ -1,0 +1,34 @@
+{%- assign profile = site.data.profile -%}
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div class="site-footer__who">
+      <p class="site-footer__name">{{ profile.name | default: "Zhiwen Luo" }}{% if profile.name_zh %} <span lang="zh-CN">{{ profile.name_zh }}</span>{% endif %}</p>
+      <p>{{ profile.title }}{% if profile.department %}, {{ profile.department }}{% endif %}<br>
+        {%- if profile.university_url and profile.university_url != "" -%}
+        <a href="{{ profile.university_url }}">{{ profile.university }}</a>
+        {%- else -%}{{ profile.university }}{%- endif -%}
+        {%- if profile.location %}<br>{{ profile.location }}{% endif %}</p>
+    </div>
+    <div class="site-footer__contact">
+      {%- if profile.email %}
+      <p><a href="mailto:{{ profile.email }}" data-copy="{{ profile.email }}">{% include zl-icon.html name="email" %}<span>{{ profile.email }}</span></a></p>
+      {%- endif %}
+      <ul class="site-footer__links">
+        {%- for l in profile.links %}{% if l.url and l.url != "" %}
+        <li><a href="{{ l.url }}" rel="me noopener">{{ l.label }}</a></li>
+        {%- endif %}{% endfor %}
+        {%- if profile.cv_pdf and profile.cv_pdf != "" %}
+        <li><a href="{{ profile.cv_pdf | relative_url }}">CV (PDF)</a></li>
+        {%- endif %}
+      </ul>
+    </div>
+    <div class="site-footer__meta">
+      <p>Last updated {{ site.time | date: "%B %-d, %Y" }}</p>
+      <p>Built with Jekyll on <a href="https://pages.github.com/">GitHub Pages</a>.<br>
+        <a href="https://github.com/{{ site.repository }}">Source</a></p>
+      {%- if page.layout == "home" %}{% include zl-visitor-map.html %}{% endif %}
+    </div>
+  </div>
+</footer>
+<a class="to-top" href="#top" aria-label="Back to top">{% include zl-icon.html name="up" %}</a>
+<div class="toast" role="status" aria-live="polite"></div>

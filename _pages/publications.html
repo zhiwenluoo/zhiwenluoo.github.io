@@ -1,0 +1,59 @@
+---
+layout: default
+title: "Publications"
+permalink: /publications/
+body_class: publications
+description: "Publications of Zhiwen Luo, grouped by year."
+---
+{%- assign pubs = site.data.publications -%}
+{%- assign profile = site.data.profile -%}
+{%- assign n_conf = 0 -%}{%- assign n_jour = 0 -%}
+{%- for p in pubs -%}
+  {%- if p.type == "conference" -%}{%- assign n_conf = n_conf | plus: 1 -%}{%- elsif p.type == "journal" -%}{%- assign n_jour = n_jour | plus: 1 -%}{%- endif -%}
+{%- endfor -%}
+{%- assign scholar_url = "" -%}
+{%- for l in profile.links -%}{%- if l.key == "scholar" -%}{%- assign scholar_url = l.url -%}{%- endif -%}{%- endfor -%}
+
+<header class="page-head">
+  <div class="wrap">
+    <h1 class="page-title">Publications</h1>
+    <p class="page-lead">{{ pubs.size }} papers: {{ n_conf }} in conference proceedings and {{ n_jour }} in journals.
+      {%- if site.data.scholar == nil and scholar_url != "" %} Citation counts are on <a href="{{ scholar_url }}">Google Scholar</a>.{% endif %}</p>
+    {% include zl-scholar.html variant="inline" %}
+    <p class="legend">
+      <span class="legend__item"><span class="eq">†</span> Equal contribution / co-first author</span>
+      <span class="legend__item"><span class="venue venue--conference">Conference</span><span class="venue venue--journal">Journal</span> Venue type</span>
+    </p>
+  </div>
+</header>
+
+<div class="wrap pubs-page">
+  <div class="pub-filters" data-pub-filters>
+    <div class="pub-filters__row pub-filters__row--js">
+      <span class="pub-filters__label" id="flt-type">Type</span>
+      <div class="seg" role="group" aria-labelledby="flt-type">
+        <button type="button" data-type="all" aria-pressed="true">All<span class="seg__count" data-count-type="all">{{ pubs.size }}</span></button>
+        <button type="button" data-type="conference" aria-pressed="false">Conference<span class="seg__count" data-count-type="conference">{{ n_conf }}</span></button>
+        <button type="button" data-type="journal" aria-pressed="false">Journal<span class="seg__count" data-count-type="journal">{{ n_jour }}</span></button>
+      </div>
+    </div>
+    <p class="pub-filters__status pub-filters__row--js" data-filter-status aria-live="polite">Showing all {{ pubs.size }} papers.</p>
+  </div>
+
+  {%- assign years = pubs | group_by: "year" | sort: "name" | reverse %}
+  {%- for g in years %}
+  <section class="year" data-year="{{ g.name }}" aria-labelledby="year-{{ g.name }}">
+    <h2 class="year__label" id="year-{{ g.name }}">{{ g.name }}</h2>
+    <ol class="pubs" role="list">
+      {%- for pub in g.items %}
+      {% include zl-pub.html pub=pub mode="list" %}
+      {%- endfor %}
+    </ol>
+  </section>
+  {%- endfor %}
+
+  <div class="pubs-empty" data-filter-empty hidden>
+    <p>No papers of this type.</p>
+    <button class="btn btn--outline" type="button" data-filter-reset>Show all papers</button>
+  </div>
+</div>
